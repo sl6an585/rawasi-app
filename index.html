@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مؤسسة رواسي البناء</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+        body { font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex justify-center selection:bg-emerald-500 selection:text-white">
+
+    <div id="app" class="w-full max-w-md bg-slate-900 min-h-screen flex flex-col pb-24 shadow-2xl relative border-x border-slate-800">
+
+        <!-- Header -->
+        <header class="bg-slate-900/90 backdrop-blur-md sticky top-0 z-30 px-4 py-3 border-b border-slate-800">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-900/30">
+                        <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-bold text-white tracking-wide">رواسي البناء</h1>
+                        <p id="user-badge" class="text-xs text-emerald-400 font-medium">شريك مؤسس: سلطان</p>
+                    </div>
+                </div>
+                <button onclick="toggleRole()" class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold rounded-lg border border-slate-700 text-slate-300 transition">
+                    <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span id="role-toggle-text">وضع المستثمر</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 space-y-4 overflow-y-auto hide-scrollbar">
+
+            <!-- Founders View -->
+            <div id="founders-view" class="space-y-4">
+                <!-- Overview Tab -->
+                <div id="tab-overview" class="tab-content space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-slate-700/60">
+                            <span class="text-xs text-slate-400 font-medium flex items-center gap-1">
+                                <i data-lucide="wallet" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                إجمالي أصول الصندوق
+                            </span>
+                            <div class="text-lg font-extrabold text-white mt-1">15,400,000 <span class="text-xs font-normal text-slate-400">ر.س</span></div>
+                        </div>
+                        <div class="bg-slate-800/80 p-3.5 rounded-2xl border border-slate-700/60">
+                            <span class="text-xs text-slate-400 font-medium flex items-center gap-1">
+                                <i data-lucide="coins" class="w-3.5 h-3.5 text-teal-400"></i>
+                                السيولة الحرة
+                            </span>
+                            <div id="total-liquidity" class="text-lg font-extrabold text-emerald-400 mt-1">2,350,000 <span class="text-xs font-normal text-slate-400">ر.س</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-emerald-950/60 to-slate-800/80 p-4 rounded-2xl border border-emerald-800/40 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-300">رصيدك القابل للسحب (أرباح محققة)</p>
+                            <h3 id="my-balance" class="text-xl font-black text-white mt-0.5">480,000 <span class="text-xs font-normal text-slate-400">ر.س</span></h3>
+                        </div>
+                        <button onclick="switchTab('drawings')" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-xl shadow-md transition">
+                            طلب سحب
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-4 rounded-2xl border border-slate-700/60 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-200">مستخلصات بانتظار الاعتماد</h3>
+                            <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/20 font-medium">1 مستحق</span>
+                        </div>
+                        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 flex flex-col gap-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-100">صب خرسانة السقف (دور 3)</h4>
+                                    <p class="text-[11px] text-slate-400">مشروع مجمع الروضة</p>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-400">120,000 ر.س</span>
+                            </div>
+                            <button onclick="approveInvoice()" id="approve-btn" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                اعتماد الصرف وتحديث الإنجاز
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div id="tab-projects" class="tab-content hidden space-y-3">
+                    <div class="flex justify-between items-center px-1">
+                        <h2 class="text-sm font-bold text-slate-200">مشاريع التطوير والبيع</h2>
+                        <span class="text-xs text-slate-400">تمويل ذاتي 100%</span>
+                    </div>
+                    <div class="bg-slate-800/90 rounded-2xl border border-slate-700/80 p-4 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base font-bold text-white">مجمع الروضة السكني</h3>
+                                <p class="text-xs text-slate-400">تطوير 12 فيلا للبيع</p>
+                            </div>
+                            <span class="px-2 py-1 bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[11px] font-bold rounded-lg">قيد الإنشاء</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span class="text-slate-400">نسبة الإنجاز الفعلي</span>
+                                <span id="project1-progress-text" class="text-emerald-400 font-bold">65%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                                <div id="project1-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/50 text-xs">
+                            <div class="bg-slate-900/60 p-2 rounded-lg">
+                                <span class="text-slate-400">المصروف الفعلي:</span>
+                                <div id="project1-spent" class="font-bold text-slate-200 mt-0.5">3,200,000 ر.س</div>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg">
+                                <span class="text-slate-400">المبيعات المستهدفة:</span>
+                                <div class="font-bold text-emerald-400 mt-0.5">6,800,000 ر.س</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farm Tab -->
+                <div id="tab-farm" class="tab-content hidden space-y-3">
+                    <div class="bg-gradient-to-r from-teal-950/40 to-slate-800/90 p-4 rounded-2xl border border-teal-800/40 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] bg-teal-500/10 text-teal-400 px-2 py-0.5 rounded-md border border-teal-500/20 font-medium">أصل خاص بالمؤسسين</span>
+                                <h2 class="text-lg font-black text-white mt-1">مزرعة رواسي</h2>
+                            </div>
+                            <i data-lucide="trees" class="w-8 h-8 text-teal-400/80"></i>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                            <div class="bg-slate-900/80 p-2.5 rounded-xl">
+                                <span class="text-slate-400">قيمة الشراء:</span>
+                                <div class="font-bold text-white mt-0.5">1,500,000 ر.س</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-2.5 rounded-xl">
+                                <span class="text-slate-400">مصروف هذا الشهر:</span>
+                                <div id="farm-current-month" class="font-bold text-amber-400 mt-0.5">8,500 ر.س</div>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-slate-900/90 rounded-xl border border-slate-700 text-xs flex justify-between items-center">
+                            <span class="text-slate-300">نصيب كل مؤسس شهرياً:</span>
+                            <span id="farm-per-founder" class="font-bold text-emerald-400">2,125 ر.س</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/70 space-y-3">
+                        <h3 class="text-xs font-bold text-slate-200">تسجيل مصروف جديد للمزرعة</h3>
+                        <div class="space-y-2">
+                            <input id="farm-expense-title" type="text" placeholder="بند المصروف (مثال: صيانة غطاس، رواتب)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500">
+                            <div class="flex gap-2">
+                                <input id="farm-expense-amount" type="number" placeholder="المبلغ (ر.س)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500">
+                                <button onclick="addFarmExpense()" class="px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition shrink-0">
+                                    قيد وخصم
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drawings Tab -->
+                <div id="tab-drawings" class="tab-content hidden space-y-3">
+                    <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/70 space-y-3">
+                        <h2 class="text-sm font-bold text-white">إدارة المسحوبات الشخصية</h2>
+                        <div class="space-y-2 pt-2">
+                            <input id="withdraw-amount" type="number" placeholder="أدخل مبلغ السحب المطلوب (ر.س)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500">
+                            <button onclick="requestWithdrawal()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition">
+                                تأكيد تحويل السحب للحساب البنكي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investor View -->
+            <div id="investor-view" class="hidden space-y-4">
+                <div class="bg-slate-800/90 rounded-2xl border border-slate-700/80 p-4 space-y-3">
+                    <h3 class="text-base font-bold text-white">مجمع الروضة السكني</h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-slate-900/80 p-2.5 rounded-xl">
+                            <span class="text-slate-400">رأس مالك المدفوع:</span>
+                            <div class="font-bold text-white mt-0.5">500,000 ر.س</div>
+                        </div>
+                        <div class="bg-slate-900/80 p-2.5 rounded-xl">
+                            <span class="text-slate-400">حصتك في المشروع:</span>
+                            <div class="font-bold text-emerald-400 mt-0.5">12.5%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Bar -->
+        <nav id="bottom-nav" class="fixed bottom-0 w-full max-w-md bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex justify-around items-center z-40">
+            <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center gap-1 text-emerald-400">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">الرئيسية</span>
+            </button>
+            <button onclick="switchTab('projects')" id="nav-projects" class="nav-btn flex flex-col items-center gap-1 text-slate-400">
+                <i data-lucide="hard-hat" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">المشاريع</span>
+            </button>
+            <button onclick="switchTab('farm')" id="nav-farm" class="nav-btn flex flex-col items-center gap-1 text-slate-400">
+                <i data-lucide="trees" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">المزرعة</span>
+            </button>
+            <button onclick="switchTab('drawings')" id="nav-drawings" class="nav-btn flex flex-col items-center gap-1 text-slate-400">
+                <i data-lucide="wallet-cards" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">المسحوبات</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        let isFounder = true;
+        let myBalance = 480000;
+        let totalLiquidity = 2350000;
+        let farmMonthlyOpex = 8500;
+        let isInvoiceApproved = false;
+        let project1Progress = 65;
+        let project1Spent = 3200000;
+
+        lucide.createIcons();
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-400');
+                btn.classList.add('text-slate-400');
+            });
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-400');
+                activeNav.classList.add('text-emerald-400');
+            }
+        }
+
+        function toggleRole() {
+            isFounder = !isFounder;
+            document.getElementById('founders-view').classList.toggle('hidden', !isFounder);
+            document.getElementById('investor-view').classList.toggle('hidden', isFounder);
+            document.getElementById('bottom-nav').classList.toggle('hidden', !isFounder);
+            document.getElementById('user-badge').innerText = isFounder ? 'شريك مؤسس: سلطان' : 'مستثمر جديد: خالد (مشروع الروضة)';
+            document.getElementById('role-toggle-text').innerText = isFounder ? 'وضع المستثمر' : 'وضع المؤسس';
+        }
+
+        function approveInvoice() {
+            if (isInvoiceApproved) return;
+            totalLiquidity -= 120000;
+            project1Spent += 120000;
+            project1Progress = 70;
+            isInvoiceApproved = true;
+
+            document.getElementById('total-liquidity').innerHTML = totalLiquidity.toLocaleString('en-US') + ' <span class="text-xs font-normal text-slate-400">ر.س</span>';
+            document.getElementById('project1-spent').innerText = project1Spent.toLocaleString('en-US') + ' ر.س';
+            document.getElementById('project1-progress-text').innerText = '70%';
+            document.getElementById('project1-progress-bar').style.width = '70%';
+
+            const btn = document.getElementById('approve-btn');
+            btn.className = 'w-full py-2 bg-slate-700 text-slate-400 font-bold text-xs rounded-lg cursor-not-allowed';
+            btn.innerText = 'تم الاعتماد والصرف بنجاح';
+            alert('تم اعتماد المستخلص وتحديث الحسابات بنجاح.');
+        }
+
+        function addFarmExpense() {
+            const amt = parseFloat(document.getElementById('farm-expense-amount').value);
+            if (isNaN(amt) || amt <= 0) return alert('أدخل مبلغاً صحيحاً');
+            farmMonthlyOpex += amt;
+            myBalance -= (amt / 4);
+            document.getElementById('farm-current-month').innerText = farmMonthlyOpex.toLocaleString('en-US') + ' ر.س';
+            document.getElementById('farm-per-founder').innerText = (farmMonthlyOpex / 4).toLocaleString('en-US') + ' ر.س';
+            document.getElementById('my-balance').innerHTML = myBalance.toLocaleString('en-US') + ' <span class="text-xs font-normal text-slate-400">ر.س</span>';
+            document.getElementById('farm-expense-amount').value = '';
+            document.getElementById('farm-expense-title').value = '';
+            alert('تم قيد المصروف وخصم الحصة بالتساوي.');
+        }
+
+        function requestWithdrawal() {
+            const amt = parseFloat(document.getElementById('withdraw-amount').value);
+            if (isNaN(amt) || amt <= 0 || amt > myBalance) return alert('المبلغ غير متاح في الرصيد الجاري');
+            myBalance -= amt;
+            document.getElementById('my-balance').innerHTML = myBalance.toLocaleString('en-US') + ' <span class="text-xs font-normal text-slate-400">ر.س</span>';
+            document.getElementById('withdraw-amount').value = '';
+            alert('تم تنفيذ طلب السحب بنجاح.');
+        }
+    </script>
+</body>
+</html>
